@@ -84,4 +84,12 @@ function getRandomWord(words) {
 
 // CHECK FOR LOSER FUNCTION HERE
 
+function checkForLoser() {
+  if (snowmanParts.length === 0);
+  document.getElementById("snowman-container").innerHTML =
+    "You lost, game over!";
+  document.getElementById("keyboardContainer").innerHTML =
+    "The word was [RANDOM WORD]";
+}
+
 // CHECK FOR WINNER FUNCTION HERE
