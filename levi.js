@@ -1,6 +1,7 @@
 /** @format */
 
 // ADD YOUR ARRAY OF WORDS HERE
+let words = ["hat", "face", "snowman", "scarf", "naquan"];
 
 var snowmanParts = [
   ".hat",
@@ -36,6 +37,7 @@ function handleKeyboardClick(event) {
     checkForLoser();
   } else {
     // What function do we call??
+    checkForWinner();
   }
 }
 
@@ -45,7 +47,7 @@ function checkForMatch(clickedLetter) {
 
   hiddenLetterElements.forEach((hiddenLetterElement) => {
     var hiddenLetter = hiddenLetterElement.textContent;
-    // console.log(hiddenLetter, clickedLetter)
+    console.log(hiddenLetter, clickedLetter);
     if (hiddenLetter === clickedLetter) {
       hiddenLetterElement.classList.remove("hidden");
       hasMatch = true;
@@ -87,9 +89,15 @@ function getRandomWord(words) {
 function checkForLoser() {
   if (snowmanParts.length === 0);
   document.getElementById("snowman-container").innerHTML =
-    "You lost, game over!";
+    "<h2>You lost, game over!</h2>";
+
   document.getElementById("keyboardContainer").innerHTML =
-    "The word was [RANDOM WORD]";
+    "<h2>The word was [randomWord]</h2>";
 }
 
 // CHECK FOR WINNER FUNCTION HERE
+function checkForWinner() {
+  var hiddenLetterElements = document.querySelectorAll(hiddenLetterElements);
+  if (hiddenLetterElements.length === 0);
+  document.getElementById("keyboardContainer").innerHTML = "<h2>You Win!</h2>";
+}
